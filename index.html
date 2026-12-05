@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Survey Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js"></script>
+<body class="bg-slate-100 min-h-screen py-10 px-4">
+
+    <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+
+        <h1 class="text-3xl font-bold text-center text-slate-800 mb-2">
+             Student Survey Form
+        </h1>
+
+        <p class="text-center text-gray-500 mb-8">
+            Please share your feedback with us.
+        </p>
+
+        <form id="surveyForm" class="space-y-5">
+
+            <div>
+                <label for="name" class="block font-medium mb-2">Name</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Enter your name" required
+                    class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div>
+                <label for="email" class="block font-medium mb-2">Email</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Enter your email" required
+                    class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div>
+                <label for="age" class="block font-medium mb-2">Age</label>
+                <input type="number" id="age" name="age"
+                    min="10" max="100" placeholder="Enter your age" required
+                    class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div>
+                <label for="role" class="block font-medium mb-2">
+                    Which option best describes you?
+                </label>
+
+                <select id="role" name="role" required
+                    class="w-full border rounded-lg p-3 bg-white">
+                    <option value="">Select your role</option>
+                    <option value="student">Student</option>
+                    <option value="developer">Developer</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <p class="font-medium mb-3">
+                    Would you recommend us to a friend?
+                </p>
+
+                <div class="space-y-2">
+                    <label class="flex gap-2">
+                        <input type="radio" name="recommend" value="yes" required>
+                        Yes
+                    </label>
+
+                    <label class="flex gap-2">
+                        <input type="radio" name="recommend" value="no">
+                        No
+                    </label>
+
+                    <label class="flex gap-2">
+                        <input type="radio" name="recommend" value="maybe">
+                        Maybe
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <p class="font-medium mb-3">
+                    Languages and frameworks known:
+                </p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+                    <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+                    <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                    <label><input type="checkbox" name="skills" value="Python"> Python</label>
+                    <label><input type="checkbox" name="skills" value="Java"> Java</label>
+                    <label><input type="checkbox" name="skills" value="React"> React</label>
+                </div>
+            </div>
+
+            <div>
+                <label for="comments" class="block font-medium mb-2">
+                    Any comments or suggestions?
+                </label>
+
+                <textarea id="comments" name="comments" rows="4"
+                    placeholder="Write your suggestions..."
+                    class="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                Submit Survey
+            </button>
+
+            <p id="message" class="text-center text-green-700 font-medium" role="status"></p>
+
+        </form>
+    </div>
+
+</body>
+</html>
